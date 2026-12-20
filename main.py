@@ -12,6 +12,7 @@ from ai.prompts_router import router as prompts_router
 from ai.skill_env_router import router as skill_env_router
 from ai.router import router as ai_router
 from config import (
+    PROJECT_ROOT,
     access_key,
     bind_host,
     bind_port,
@@ -74,6 +75,21 @@ app.include_router(container_router)
 app.include_router(memory_router)
 app.include_router(skills_router)
 app.include_router(realtime_router)
+
+_FRONTEND_DIST = (PROJECT_ROOT / "frontend" / "dist").resolve()
+if _FRONTEND_DIST.is_dir():
+    from fastapi.responses import FileResponse
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def frontend_spa(full_path: str) -> FileResponse:
+        candidate = (_FRONTEND_DIST / full_path).resolve()
+        if (
+            full_path
+            and candidate.is_file()
+            and candidate.is_relative_to(_FRONTEND_DIST)
+        ):
+            return FileResponse(candidate)
+        return FileResponse(_FRONTEND_DIST / "index.html")
 
 
 if __name__ == "__main__":
