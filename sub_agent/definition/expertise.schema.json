@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Expertise manifest",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "description",
+    "environment"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "triggers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "project": {
+      "type": "string"
+    },
+    "environment": {
+      "type": "object",
+      "description": "Default container environment; merged above mandatory baseline and below parent overrides.",
+      "properties": {
+        "image": {
+          "type": "string"
+        },
+        "dockerfile": {
+          "type": "string"
+        },
+        "packages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "env": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "mounts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "host",
+              "container"
+            ],
+            "properties": {
+              "host": {
+                "type": "string"
+              },
+              "container": {
+                "type": "string"
+              },
+              "mode": {
+                "enum": [
+                  "ro",
+                  "rw"
+                ]
+              }
+            }
+          }
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "network": {
+          "type": "string"
+        },
+        "container_name": {
+          "type": "string",
+          "description": "Optional Docker container name override."
+        }
+      }
+    }
+  }
+}

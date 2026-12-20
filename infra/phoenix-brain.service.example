@@ -1,0 +1,20 @@
+# Copy to /etc/systemd/system/phoenix-brain.service on the Ubuntu server.
+# Adjust User, WorkingDirectory, and the venv path before enabling.
+[Unit]
+Description=Phoenix Brain agent server
+After=network.target docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+User=bernie
+Group=bernie
+WorkingDirectory=/home/bernie/code/ai/phoenix_brain
+EnvironmentFile=/home/bernie/code/ai/phoenix_brain/.env.local
+ExecStart=/home/bernie/code/ai/phoenix_brain/.venv/bin/uvicorn main:app --host 127.0.0.1 --port 3456
+Restart=always
+RestartSec=3
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target
